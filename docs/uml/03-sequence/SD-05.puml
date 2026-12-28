@@ -6,7 +6,7 @@ footer FindIt   /   SRS FR-1.5 / BR-11
 autonumber
 actor User
 User -> UI : Edit or cancel
-UI -> API : PUT or DELETE /users/{u}/lost-reports/{id}
+UI -> API : PUT or DELETE /users/{u}/lost-reports/{id} or /users/{u}/found-items/{id}
 API -> AuthService : require matching session and owner or abort
 group Locked mutation
 API -> FindItService : Check ownership and claim path status

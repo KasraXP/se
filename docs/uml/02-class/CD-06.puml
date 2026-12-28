@@ -20,6 +20,7 @@ MatchingService ..> Match
 PublicStats : +openLostReports: int
 PublicStats : +openFoundItems: int
 PublicStats : +successfulHandovers: int
+AdminStats : +reportsByType: Map
 AdminStats : +reportsByCategory: Map
 AdminStats : +reportsByLocation: Map
 AdminStats : +recoveryRate: double

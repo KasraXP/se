@@ -310,5 +310,6 @@
 | `lost_reports` | `id`، `user` (→ users)، `category`، `title`، `description`، `date_lost`، `location`، `photo`، `status`، `linked_found_item` |
 | `found_items` | `id`، `user` (→ users)، `category`، `title`، `description`، `date_found`، `location`، `kept_at`، `photo`، `status` |
 | `claims` | `id`، `claimant` (→ users)، `found_item` (→ found_items)، `proof_description`، `status`، `decision_note` |
+| `handovers` | `id`، `found_item` (→ found_items)، `claim` (→ claims)، `receiver` (→ users)، `date`، `place` |
 
 > تطبیق‌های پیشنهادی محاسباتی‌اند (FR-1.7.1) و جدول جداگانه نیاز ندارند. ستون `password` باید در پیاده‌سازی نهایی حاوی هش باشد (NFR-SEC3).

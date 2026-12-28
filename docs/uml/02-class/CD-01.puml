@@ -4,11 +4,12 @@ skinparam shadowing false
 title CD-01  |  Domain
 footer FindIt   /   SRS 4.1 / 6.4.3
 skinparam classAttributeIconSize 0
-User "1" -- "0..*" LostReport : reports losing
-User "1" -- "0..*" FoundItem : reports finding
-User "1" -- "0..*" Claim : submits
+RegisteredUser "1" -- "0..*" LostReport : reports losing
+RegisteredUser "1" -- "0..*" FoundItem : reports finding
+RegisteredUser "1" -- "0..*" Claim : submits
 FoundItem "1" -- "0..*" Claim : receives
 Claim "0..1" -- "0..1" Handover : decided then delivered
+Admin "1" -- "0..*" Handover : records
 LostReport "0..1" -- "0..1" FoundItem : linked on ownership proof
 Category "1" -- "0..*" LostReport : classifies
 Category "1" -- "0..*" FoundItem : classifies

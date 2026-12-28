@@ -5,15 +5,15 @@ title CD-04  |  Services
 footer FindIt   /   SRS 6.2 / BR-1..11
 skinparam classAttributeIconSize 0
 class FindItService {
-+register(input: Registration): User
-+reportLost(u: User, input: ReportInput): LostReport
-+reportFound(u: User, input: ReportInput): FoundItem
-+editOwnReport(u: User, id: long, changes: ReportInput): void
-+cancelOwnReport(u: User, id: long): void
++register(input: Registration): RegisteredUser
++reportLost(u: RegisteredUser, input: ReportInput): LostReport
++reportFound(u: RegisteredUser, input: ReportInput): FoundItem
++editOwnReport(u: RegisteredUser, id: long, changes: ReportInput): void
++cancelOwnReport(u: RegisteredUser, id: long): void
 +search(filter: Filter): List<FoundItem>
-+submitClaim(u: User, item: FoundItem, proof: String): Claim
-+decideClaimByFinder(f: User, c: Claim, approved: boolean, note: String): void
-+handover(a: Admin, item: FoundItem, to: User, place: String): Handover
++submitClaim(u: RegisteredUser, item: FoundItem, proof: String): Claim
++decideClaimByFinder(f: RegisteredUser, c: Claim, approved: boolean, note: String): void
++handover(a: Admin, item: FoundItem, to: RegisteredUser, place: String): Handover
 }
 class MatchingService {
 +score(r: LostReport, f: FoundItem): int

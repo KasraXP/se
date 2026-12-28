@@ -12,10 +12,11 @@ Storage <|.. SQLiteStorage
 SQLiteStorage : -path: Path
 SQLiteStorage --> Connection : JDBC transaction
 Storage ..> SystemState
-SystemState "1" o-- "*" Account
+SystemState "1" o-- "*" User
 SystemState "1" o-- "*" LostReport
 SystemState "1" o-- "*" FoundItem
 SystemState "1" o-- "*" Claim
+SystemState "1" o-- "*" Handover
 SystemState "1" o-- "*" Category
 SystemState "1" o-- "*" Location
 @enduml

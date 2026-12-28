@@ -1,8 +1,8 @@
 @startuml
 !theme cerulean
 skinparam shadowing false
-title CD-03  |  Reports and claims
-footer FindIt   /   SRS 6.2.2 / BR-1..7,10,11
+title CD-03  |  Reports, claims and handover
+footer FindIt   /   SRS 6.2.2 / FR-3.5.1 / BR-1..7,10,11
 skinparam classAttributeIconSize 0
 class LostReport {
 -id: long
@@ -28,7 +28,15 @@ class Claim {
 -decisionNote: String [0..1]
 +decide(by: User, approved: boolean, note: String): void
 }
+class Handover {
+-id: long
+-date: LocalDate
+-place: String
+}
+FoundItem "1" -- "0..1" Handover : delivered once
+Claim "0..1" -- "0..1" Handover : completes
+RegisteredUser "1" -- "0..*" Handover : receives
 LostReport "0..1" -- "0..1" FoundItem : linked
 FoundItem "1" -- "*" Claim
-User "1" -- "*" Claim : submits
+RegisteredUser "1" -- "*" Claim : submits
 @enduml

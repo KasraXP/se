@@ -7,8 +7,8 @@ left to right direction
 actor "Owner (lost item)" as Owner
 actor Finder
 actor Admin
-User <|-- Owner
-User <|-- Finder
+RegisteredUser <|-- Owner
+RegisteredUser <|-- Finder
 rectangle FindIt {
 usecase "Report lost item" as U0
 usecase "View suggested matches" as U1

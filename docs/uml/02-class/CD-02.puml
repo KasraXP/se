@@ -4,16 +4,17 @@ skinparam shadowing false
 title CD-02  |  Accounts
 footer FindIt   /   SRS A-3 / FR-1.1 / NFR-SEC2,3
 skinparam classAttributeIconSize 0
-abstract class Account {
+abstract class User {
 -username: String
 -saltedHash: String
 +verify(password: String): boolean
 +changePassword(old: String, next: String): void
 }
-Account <|-- RegisteredUser
-Account <|-- Admin
-RegisteredUser : -active: boolean
+User <|-- RegisteredUser
+User <|-- Admin
+RegisteredUser : -name: String
 RegisteredUser : -contact: String
+RegisteredUser : -active: boolean
 RegisteredUser : +setActive(value: boolean): void
 note right of Admin : Exactly one internal account.\nNo registration path (A-3).
 @enduml

@@ -30,7 +30,7 @@ Registration : +username: String
 Registration : +password: String
 Registration : +name: String
 Registration : +contact: String
-User : -name: String
-User : -contact: String
+RegisteredUser : -name: String
+RegisteredUser : -contact: String
 note right of FullFoundItemView : Contact fields are filled only\nfor the two matched parties\nand admin (BR-4).
 @enduml

@@ -18,7 +18,7 @@
 ---|---|---
 [CD-01 · Domain](02-class/CD-01.svg) | 6.4.3 / BR-3,6,7 | [PlantUML](02-class/CD-01.puml)
 [CD-02 · Accounts](02-class/CD-02.svg) | A-3 / FR-1.1 / NFR-SEC2,3 | [PlantUML](02-class/CD-02.puml)
-[CD-03 · Reports and claims](02-class/CD-03.svg) | 6.2.2 / BR-1..7,10,11 | [PlantUML](02-class/CD-03.puml)
+[CD-03 · Reports, claims and handover](02-class/CD-03.svg) | 6.2.2 / FR-3.5.1 / BR-1..7,10,11 | [PlantUML](02-class/CD-03.puml)
 [CD-04 · Services](02-class/CD-04.svg) | 6.2 / BR-1..11 | [PlantUML](02-class/CD-04.puml)
 [CD-05 · Storage](02-class/CD-05.svg) | 6.4.3 / FR-0.1 / NFR-R2 | [PlantUML](02-class/CD-05.puml)
 [CD-06 · Statistics and matches](02-class/CD-06.svg) | FR-1.7.1 / FR-2.4.1 / FR-3.7.1 | [PlantUML](02-class/CD-06.puml)

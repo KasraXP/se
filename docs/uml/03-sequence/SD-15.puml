@@ -14,7 +14,7 @@ alt No approved claim or already delivered
 FindItService --> API : reject
 API --> UI : JSON error
 else valid
-FindItService -> FindItService : Record date and place, mark item delivered and close linked lost report
+FindItService -> FindItService : Record date, place and receiver, mark item delivered and close linked lost report
 FindItService --> API : result
 API -> Storage : save state in transaction
 break write failed
