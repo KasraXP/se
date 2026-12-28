@@ -1,0 +1,22 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title UC-03  |  Guest
+footer FindIt   /   SRS 4.2 / 6.2.3
+left to right direction
+actor Guest
+rectangle FindIt {
+usecase "Register" as U0
+usecase "Sign in" as U1
+usecase "List undelivered found items" as U2
+usecase "Search found items" as U3
+usecase "View public item details" as U4
+usecase "View public statistics" as U5
+}
+Guest -- U0
+Guest -- U1
+Guest -- U2
+Guest -- U3
+Guest -- U4
+Guest -- U5
+@enduml

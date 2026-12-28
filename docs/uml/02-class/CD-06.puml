@@ -1,0 +1,27 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title CD-06  |  Statistics and matches
+footer FindIt   /   SRS FR-1.7.1 / FR-2.4.1 / FR-3.7.1
+skinparam classAttributeIconSize 0
+class Statistics {
++publicStats(): PublicStats
++adminStats(): AdminStats
++recoveryRate(): double
+}
+class Match {
+-score: int
+-reasons: List<String>
+}
+Statistics --> SystemState
+Statistics ..> PublicStats
+Statistics ..> AdminStats
+MatchingService ..> Match
+PublicStats : +openLostReports: int
+PublicStats : +openFoundItems: int
+PublicStats : +successfulHandovers: int
+AdminStats : +reportsByCategory: Map
+AdminStats : +reportsByLocation: Map
+AdminStats : +recoveryRate: double
+AdminStats : +openClaims: int
+@enduml

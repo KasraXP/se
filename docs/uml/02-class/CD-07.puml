@@ -1,0 +1,36 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title CD-07  |  REST projections
+footer FindIt   /   SRS 6.4.1 / BR-4 / UR-4.5
+skinparam classAttributeIconSize 0
+GuestResource ..> PublicFoundItemView
+PublicFoundItemView : +id: long
+PublicFoundItemView : +title: String
+PublicFoundItemView : +description: String
+PublicFoundItemView : +category: String
+PublicFoundItemView : +dateFound: LocalDate
+PublicFoundItemView : +location: String
+PublicFoundItemView <|-- FullFoundItemView
+FullFoundItemView : +keptAt: String
+FullFoundItemView : +finderContact: String
+FullFoundItemView : +claimantContact: String
+ClaimResource ..> ClaimView
+ClaimView : +status: ClaimStatus
+ClaimView : +decisionNote: String
+ClaimView : +revealedContact: String
+GuestResource --> FindItService
+FoundItemResource --> FindItService
+ClaimResource --> FindItService
+UserResource --> FindItService
+AdminResource --> FindItService
+AdminResource --> Statistics
+UserResource ..> Registration
+Registration : +username: String
+Registration : +password: String
+Registration : +name: String
+Registration : +contact: String
+User : -name: String
+User : -contact: String
+note right of FullFoundItemView : Contact fields are filled only\nfor the two matched parties\nand admin (BR-4).
+@enduml

@@ -1,0 +1,58 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title UC-01  |  Overview
+footer FindIt   /   SRS 4.1 / 4.2 / 4.3
+left to right direction
+actor Guest
+actor User
+actor Admin
+rectangle FindIt {
+usecase "Register" as U0
+usecase "Sign in" as U1
+usecase "Change password" as U2
+usecase "Report lost item" as U3
+usecase "Report found item" as U4
+usecase "Edit or cancel own report" as U5
+usecase "Search found items" as U6
+usecase "View suggested matches" as U7
+usecase "Submit ownership claim" as U8
+usecase "Track own reports and claims" as U9
+usecase "Decide claim on own found item" as U10
+usecase "List undelivered found items" as U11
+usecase "View public item details" as U12
+usecase "View public statistics" as U13
+usecase "Review all reports and claims" as U14
+usecase "Moderate report" as U15
+usecase "Decide disputed claim" as U16
+usecase "Record handover" as U17
+usecase "Manage categories and locations" as U18
+usecase "View admin statistics" as U19
+usecase "Deactivate user" as U20
+}
+Guest -- U0
+Guest -- U1
+Guest -- U6
+Guest -- U11
+Guest -- U12
+Guest -- U13
+User -- U0
+User -- U1
+User -- U2
+User -- U3
+User -- U4
+User -- U5
+User -- U6
+User -- U7
+User -- U8
+User -- U9
+User -- U10
+Admin -- U1
+Admin -- U14
+Admin -- U15
+Admin -- U16
+Admin -- U17
+Admin -- U18
+Admin -- U19
+Admin -- U20
+@enduml

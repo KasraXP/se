@@ -1,0 +1,28 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-15  |  Record handover
+footer FindIt   /   SRS FR-3.5 / BR-6,7
+autonumber
+actor Admin
+Admin -> UI : Record handover
+UI -> API : POST /admin/found-items/{id}/handover
+API -> AuthService : require admin role or abort
+group Locked mutation
+API -> FindItService : Check item verified and not delivered yet
+alt No approved claim or already delivered
+FindItService --> API : reject
+API --> UI : JSON error
+else valid
+FindItService -> FindItService : Record date and place, mark item delivered and close linked lost report
+FindItService --> API : result
+API -> Storage : save state in transaction
+break write failed
+Storage --> API : rollback
+API --> UI : error and restore prior state
+end
+Storage --> API : committed
+API --> UI : JSON success
+end
+end
+@enduml

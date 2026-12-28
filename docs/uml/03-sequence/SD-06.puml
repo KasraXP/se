@@ -1,0 +1,22 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-06  |  Search found items
+footer FindIt   /   SRS FR-1.6 / FR-2.2
+autonumber
+actor User
+User -> UI : Search
+UI -> API : GET /found-items
+API -> AuthService : require session or guest access
+group Read or authenticate
+API -> FindItService : Combine supplied filters with AND
+alt Malformed date range
+FindItService --> API : reject
+API --> UI : JSON error
+else valid
+FindItService -> FindItService : Return undelivered items matching all filters
+FindItService --> API : result
+API --> UI : JSON success
+end
+end
+@enduml

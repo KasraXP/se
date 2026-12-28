@@ -1,0 +1,10 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SM-01  |  User account
+footer FindIt   /   SRS FR-3.8.1 / UR-3.8
+[*] --> Active : registration
+Active --> Inactive : admin deactivates
+Inactive --> Active : admin reactivates
+Inactive : Login allowed, new reports and claims denied
+@enduml

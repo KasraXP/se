@@ -1,0 +1,15 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SM-04  |  Claim lifecycle
+footer FindIt   /   SRS FR-1.8 / BR-3,5,10
+[*] --> Pending : valid claim
+Pending --> Pending : duplicate or late claim rejected
+Pending --> Approved : finder verifies [item open]
+Pending --> Approved : admin decides [item open]
+Pending --> Rejected : finder or admin rejects with note
+Approved : Contacts revealed to both parties
+Approved --> Successful : handover recorded
+Rejected --> [*]
+Successful --> [*]
+@enduml

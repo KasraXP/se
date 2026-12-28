@@ -1,0 +1,32 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title UC-02  |  Registered user
+footer FindIt   /   SRS 4.1 / 6.2.2
+left to right direction
+actor User
+rectangle FindIt {
+usecase "Register" as U0
+usecase "Sign in" as U1
+usecase "Change password" as U2
+usecase "Report lost item" as U3
+usecase "Report found item" as U4
+usecase "Edit or cancel own report" as U5
+usecase "Search found items" as U6
+usecase "View suggested matches" as U7
+usecase "Submit ownership claim" as U8
+usecase "Track own reports and claims" as U9
+usecase "Decide claim on own found item" as U10
+}
+User -- U0
+User -- U1
+User -- U2
+User -- U3
+User -- U4
+User -- U5
+User -- U6
+User -- U7
+User -- U8
+User -- U9
+User -- U10
+@enduml

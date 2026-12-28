@@ -1,0 +1,19 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title CD-01  |  Domain
+footer FindIt   /   SRS 4.1 / 6.4.3
+skinparam classAttributeIconSize 0
+User "1" -- "0..*" LostReport : reports losing
+User "1" -- "0..*" FoundItem : reports finding
+User "1" -- "0..*" Claim : submits
+FoundItem "1" -- "0..*" Claim : receives
+Claim "0..1" -- "0..1" Handover : decided then delivered
+LostReport "0..1" -- "0..1" FoundItem : linked on ownership proof
+Category "1" -- "0..*" LostReport : classifies
+Category "1" -- "0..*" FoundItem : classifies
+Location "1" -- "0..*" LostReport : scene of event
+Location "1" -- "0..*" FoundItem : scene of event
+note bottom of FoundItem : Stays with finder or kept_at place (A-4).\nAt most one approved claim (BR-3).
+note bottom of LostReport : At most one linked found item (BR-7).\nCloses when the item is handed over (BR-6).
+@enduml

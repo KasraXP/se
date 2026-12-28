@@ -1,0 +1,21 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title AD-07  |  Claim decision
+footer FindIt   /   SRS FR-1.11 / FR-3.4 / BR-3,4,5
+start
+:Decision input from finder or admin;
+:Check claim pending and item not delivered;
+if (All checks pass?) then (yes)
+if (Approved?) then (yes)
+:Mark claim approved and item ownership verified;
+:Reveal contact to both parties only;
+else (no)
+:Mark claim rejected with note;
+endif
+:Commit changes or roll back on failure;
+else (no)
+:Show error without mutation;
+endif
+stop
+@enduml

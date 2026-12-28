@@ -1,0 +1,34 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title CD-03  |  Reports and claims
+footer FindIt   /   SRS 6.2.2 / BR-1..7,10,11
+skinparam classAttributeIconSize 0
+class LostReport {
+-id: long
+-title: String
+-description: String
+-dateLost: LocalDate
+-status: ReportStatus
++editable(): boolean
+}
+class FoundItem {
+-id: long
+-title: String
+-description: String
+-dateFound: LocalDate
+-keptAt: String
+-status: FoundItemStatus
++openForClaims(): boolean
+}
+class Claim {
+-id: long
+-proofDescription: String
+-status: ClaimStatus
+-decisionNote: String [0..1]
++decide(by: User, approved: boolean, note: String): void
+}
+LostReport "0..1" -- "0..1" FoundItem : linked
+FoundItem "1" -- "*" Claim
+User "1" -- "*" Claim : submits
+@enduml

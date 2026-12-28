@@ -1,0 +1,14 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SM-03  |  Lost report
+footer FindIt   /   SRS 6.2 / BR-6,7,11
+[*] --> Open : lost report
+Open --> Open : edit while no claim path
+Open --> Cancelled : owner cancels
+Open --> Closed : linked item handed over
+Open --> Closed : admin closes
+Closed --> [*]
+Cancelled --> [*]
+Open : Suggested matches available
+@enduml

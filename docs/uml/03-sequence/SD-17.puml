@@ -1,0 +1,26 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-17  |  Persistence
+footer FindIt   /   SRS FR-0.1 / NFR-R1,2
+Bootstrap -> Storage : load(configured path)
+Storage -> SQLite : read state
+alt first run
+Bootstrap -> Admin : initialize the single internal account (A-3)
+Bootstrap -> Storage : save initialized state without sample data
+else valid snapshot
+Storage --> Bootstrap : restore users, reports, items, claims and categories
+else unreadable
+Storage --> Bootstrap : abort startup without overwrite
+end
+group After each mutation
+API -> Storage : save(state)
+Storage -> SQLite : begin and write state
+alt success
+Storage -> SQLite : commit
+else failure
+Storage -> SQLite : rollback
+Storage --> API : restore prior state and report error
+end
+end
+@enduml

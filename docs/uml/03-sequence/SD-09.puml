@@ -1,0 +1,22 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-09  |  Track own reports and claims
+footer FindIt   /   SRS FR-1.9 / BR-4
+autonumber
+actor User
+User -> UI : Track reports and claims
+UI -> API : GET /users/{u}/reports and GET /users/{u}/claims
+API -> AuthService : require session matching {u} or abort
+group Read or authenticate
+API -> FindItService : Collect own reports and claims with statuses
+alt Session mismatch
+FindItService --> API : reject
+API --> UI : JSON error
+else valid
+FindItService -> FindItService : Reveal contact only where ownership is verified
+FindItService --> API : result
+API --> UI : JSON success
+end
+end
+@enduml

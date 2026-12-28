@@ -1,0 +1,18 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title AD-08  |  Handover
+footer FindIt   /   SRS FR-3.5 / BR-6,7
+start
+:Handover input with date, place and receiver;
+:Check item ownership verified;
+if (Item verified and not delivered yet?) then (yes)
+:Record handover and mark item delivered;
+:Mark approved claim successful;
+:Close linked lost report;
+:Commit changes or roll back on failure;
+else (no)
+:Show error without mutation;
+endif
+stop
+@enduml

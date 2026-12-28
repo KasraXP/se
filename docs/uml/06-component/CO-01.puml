@@ -1,0 +1,21 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title CO-01  |  Components
+footer FindIt   /   SRS 6.2 / NFR-M1
+[Browser UI] --> [REST] : JSON
+[REST] --> [Authentication]
+[REST] --> [FindIt service]
+[REST] --> [Matching]
+[REST] --> [Statistics]
+[FindIt service] --> [Domain]
+[Matching] --> [Domain]
+[Statistics] --> [Domain]
+[Authentication] --> [Domain]
+[REST] --> [Storage] : save after mutation
+[Storage] --> [Domain] : state snapshot
+database SQLite
+[Storage] --> SQLite : JDBC
+[Bootstrap] --> [Storage] : load
+[Bootstrap] --> [REST] : register
+@enduml

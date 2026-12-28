@@ -1,0 +1,25 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title DP-01  |  Deployment
+footer FindIt   /   SRS C-1 / C-2
+node Client {
+artifact Browser
+}
+node "Server host" {
+node "Single JVM" {
+artifact "findit.jar" {
+[HTTP server]
+[Web assets]
+[REST API]
+[SQLite JDBC]
+}
+}
+database "findit.db" as DB
+}
+Browser --> [HTTP server] : HTTP on configured port
+[HTTP server] --> [Web assets] : /ui
+[HTTP server] --> [REST API] : /api
+[REST API] --> [SQLite JDBC] : via storage
+[SQLite JDBC] --> DB : local file
+@enduml

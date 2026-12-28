@@ -1,0 +1,28 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-16  |  Manage categories and locations
+footer FindIt   /   SRS FR-3.6 / BR-8
+autonumber
+actor Admin
+Admin -> UI : Manage categories and locations
+UI -> API : POST /admin/categories or POST /admin/locations
+API -> AuthService : require admin role or abort
+group Locked mutation
+API -> FindItService : Validate unique name or deletion rules
+alt Duplicate name or category still in use
+FindItService --> API : reject
+API --> UI : JSON error
+else valid
+FindItService -> FindItService : Create category or location
+FindItService --> API : result
+API -> Storage : save state in transaction
+break write failed
+Storage --> API : rollback
+API --> UI : error and restore prior state
+end
+Storage --> API : committed
+API --> UI : JSON success
+end
+end
+@enduml

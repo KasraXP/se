@@ -1,0 +1,16 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title AD-05  |  Suggested matches
+footer FindIt   /   SRS FR-1.7 / BR-9
+start
+:Load open lost report of the owner;
+:Keep found items with status registered;
+:Filter same category;
+:Score word overlap of title and description;
+:Add date proximity within default seven days;
+:Add equal or nearby location;
+:Sort by score descending;
+:Return suggestions only, no automatic action;
+stop
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title AD-04  |  Search
+footer FindIt   /   SRS FR-1.6 / FR-2.2
+start
+if (Guest?) then (yes)
+:Category and keyword only;
+:Expose public fields only;
+else (no)
+:AND category, partial keyword, date range and location;
+:Use all undelivered items if no filters;
+endif
+:Show results or empty list;
+stop
+@enduml

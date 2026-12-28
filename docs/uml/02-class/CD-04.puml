@@ -1,0 +1,28 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title CD-04  |  Services
+footer FindIt   /   SRS 6.2 / BR-1..11
+skinparam classAttributeIconSize 0
+class FindItService {
++register(input: Registration): User
++reportLost(u: User, input: ReportInput): LostReport
++reportFound(u: User, input: ReportInput): FoundItem
++editOwnReport(u: User, id: long, changes: ReportInput): void
++cancelOwnReport(u: User, id: long): void
++search(filter: Filter): List<FoundItem>
++submitClaim(u: User, item: FoundItem, proof: String): Claim
++decideClaimByFinder(f: User, c: Claim, approved: boolean, note: String): void
++handover(a: Admin, item: FoundItem, to: User, place: String): Handover
+}
+class MatchingService {
++score(r: LostReport, f: FoundItem): int
++suggest(r: LostReport): List<Match>
+}
+AuthService --> SystemState
+FindItService --> SystemState
+MatchingService --> SystemState
+AuthService : +login(username: String, password: String): Session
+AuthService : +authorize(session: Session, role: Role): boolean
+FindItService ..> MatchingService : suggest for open lost report
+@enduml

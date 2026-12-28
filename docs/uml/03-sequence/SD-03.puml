@@ -1,0 +1,28 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-03  |  Lost report
+footer FindIt   /   SRS FR-1.3 / BR-1,2
+autonumber
+actor User
+User -> UI : Lost report
+UI -> API : POST /users/{u}/lost-reports
+API -> AuthService : require matching session or abort
+group Locked mutation
+API -> FindItService : Validate category, title, description, date and location
+alt Missing field or future date
+FindItService --> API : reject
+API --> UI : JSON error
+else valid
+FindItService -> FindItService : Create open lost report
+FindItService --> API : result
+API -> Storage : save state in transaction
+break write failed
+Storage --> API : rollback
+API --> UI : error and restore prior state
+end
+Storage --> API : committed
+API --> UI : JSON success
+end
+end
+@enduml

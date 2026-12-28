@@ -1,0 +1,14 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SM-02  |  Found item
+footer FindIt   /   SRS 6.2 / BR-3,6
+[*] --> Registered : found report
+Registered --> Registered : submit claim
+Registered --> Verified : claim approved by finder or admin
+Registered --> Removed : admin removes
+Verified --> Delivered : handover recorded
+Delivered --> [*]
+Verified : Awaits handover, contacts revealed
+Delivered : Closed, no further claims or handovers
+@enduml

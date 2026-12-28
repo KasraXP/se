@@ -1,0 +1,31 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title UC-05  |  Ownership claim
+footer FindIt   /   SRS 4.1 / BR-3..7
+left to right direction
+actor "Owner (lost item)" as Owner
+actor Finder
+actor Admin
+User <|-- Owner
+User <|-- Finder
+rectangle FindIt {
+usecase "Report lost item" as U0
+usecase "View suggested matches" as U1
+usecase "Submit ownership claim" as U2
+usecase "Track own reports and claims" as U3
+usecase "Report found item" as U4
+usecase "Decide claim on own found item" as U5
+usecase "Decide disputed claim" as U6
+usecase "Record handover" as U7
+}
+Owner -- U0
+Owner -- U1
+Owner -- U2
+Owner -- U3
+Finder -- U4
+Finder -- U5
+Finder -- U3
+Admin -- U6
+Admin -- U7
+@enduml

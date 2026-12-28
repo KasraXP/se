@@ -1,0 +1,16 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title AD-06  |  Submit claim
+footer FindIt   /   SRS FR-1.8 / BR-3,10
+start
+:Claim input with proof description;
+:Check item status registered;
+if (Item open and no active claim by this user?) then (yes)
+:Create pending claim;
+:Commit changes or roll back on failure;
+else (no)
+:Show error without mutation;
+endif
+stop
+@enduml

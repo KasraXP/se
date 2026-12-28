@@ -1,0 +1,28 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-05  |  Edit or cancel own report
+footer FindIt   /   SRS FR-1.5 / BR-11
+autonumber
+actor User
+User -> UI : Edit or cancel
+UI -> API : PUT or DELETE /users/{u}/lost-reports/{id}
+API -> AuthService : require matching session and owner or abort
+group Locked mutation
+API -> FindItService : Check ownership and claim path status
+alt Not owner, claim started or invalid fields
+FindItService --> API : reject
+API --> UI : JSON error
+else valid
+FindItService -> FindItService : Update fields or mark report cancelled
+FindItService --> API : result
+API -> Storage : save state in transaction
+break write failed
+Storage --> API : rollback
+API --> UI : error and restore prior state
+end
+Storage --> API : committed
+API --> UI : JSON success
+end
+end
+@enduml

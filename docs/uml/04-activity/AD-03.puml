@@ -1,0 +1,24 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title AD-03  |  Report validation
+footer FindIt   /   SRS FR-1.3 / FR-1.4 / BR-1,2
+start
+:Report input;
+:Check category, title, description, date and location are present;
+if (All fields valid?) then (yes)
+if (Event date in the future?) then (yes)
+:Reject without mutation;
+else (no)
+if (Found report?) then (yes)
+:Create found item with kept-at place and status registered;
+else (no)
+:Create open lost report;
+endif
+:Commit changes or roll back on failure;
+endif
+else (no)
+:Show error without mutation;
+endif
+stop
+@enduml

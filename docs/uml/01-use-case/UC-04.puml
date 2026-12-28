@@ -1,0 +1,26 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title UC-04  |  Admin
+footer FindIt   /   SRS 4.3 / 6.2.4
+left to right direction
+actor Admin
+rectangle FindIt {
+usecase "Sign in" as U0
+usecase "Review all reports and claims" as U1
+usecase "Moderate report" as U2
+usecase "Decide disputed claim" as U3
+usecase "Record handover" as U4
+usecase "Manage categories and locations" as U5
+usecase "View admin statistics" as U6
+usecase "Deactivate user" as U7
+}
+Admin -- U0
+Admin -- U1
+Admin -- U2
+Admin -- U3
+Admin -- U4
+Admin -- U5
+Admin -- U6
+Admin -- U7
+@enduml

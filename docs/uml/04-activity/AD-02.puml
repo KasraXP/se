@@ -1,0 +1,16 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title AD-02  |  Login
+footer FindIt   /   SRS FR-1.2 / FR-3.1
+start
+:Login input;
+:Verify username and salted password hash;
+if (All checks pass?) then (yes)
+:Issue session for user or admin role;
+:Return session;
+else (no)
+:Show error without mutation;
+endif
+stop
+@enduml

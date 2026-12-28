@@ -1,0 +1,21 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-11  |  Guest browse
+footer FindIt   /   SRS FR-2.1 / FR-2.2 / BR-4
+autonumber
+actor Guest
+Guest -> UI : Browse found items
+UI -> API : GET /guest/found-items
+group Read or authenticate
+API -> FindItService : Apply category and keyword filters and page results
+alt Malformed filters
+FindItService --> API : reject
+API --> UI : JSON error
+else valid
+FindItService -> FindItService : Return public projections without contact and kept-at
+FindItService --> API : result
+API --> UI : JSON success
+end
+end
+@enduml

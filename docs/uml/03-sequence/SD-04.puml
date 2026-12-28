@@ -1,0 +1,28 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-04  |  Found report
+footer FindIt   /   SRS FR-1.4 / BR-1,2
+autonumber
+actor User
+User -> UI : Found report
+UI -> API : POST /users/{u}/found-items
+API -> AuthService : require matching session or abort
+group Locked mutation
+API -> FindItService : Validate fields and kept-at place
+alt Missing field or future date
+FindItService --> API : reject
+API --> UI : JSON error
+else valid
+FindItService -> FindItService : Create found item with status registered
+FindItService --> API : result
+API -> Storage : save state in transaction
+break write failed
+Storage --> API : rollback
+API --> UI : error and restore prior state
+end
+Storage --> API : committed
+API --> UI : JSON success
+end
+end
+@enduml

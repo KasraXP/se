@@ -1,0 +1,22 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-07  |  Suggested matches
+footer FindIt   /   SRS FR-1.7 / BR-9
+autonumber
+actor User
+User -> UI : View suggested matches
+UI -> API : GET /users/{u}/lost-reports/{id}/matches
+API -> AuthService : require session and report owner or abort
+group Read or authenticate
+API -> MatchingService : Score open found items against the report
+alt Unknown report or not owner
+MatchingService --> API : reject
+API --> UI : JSON error
+else valid
+MatchingService -> MatchingService : Rank by category, word overlap, date window and location
+MatchingService --> API : ordered suggestions
+API --> UI : JSON success
+end
+end
+@enduml

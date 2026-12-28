@@ -1,0 +1,28 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-13  |  Moderate report
+footer FindIt   /   SRS FR-3.3
+autonumber
+actor Admin
+Admin -> UI : Moderate report
+UI -> API : PUT or DELETE /admin/lost-reports/{id} or /admin/found-items/{id}
+API -> AuthService : require admin role or abort
+group Locked mutation
+API -> FindItService : Apply moderator change to the target report
+alt Deletion of report with active claim
+FindItService --> API : warning and abort
+API --> UI : JSON error
+else allowed
+FindItService -> FindItService : Edit, close or remove the report
+FindItService --> API : result
+API -> Storage : save state in transaction
+break write failed
+Storage --> API : rollback
+API --> UI : error and restore prior state
+end
+Storage --> API : committed
+API --> UI : JSON success
+end
+end
+@enduml

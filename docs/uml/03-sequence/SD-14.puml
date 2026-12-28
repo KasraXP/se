@@ -1,0 +1,28 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title SD-14  |  Admin decides disputed claim
+footer FindIt   /   SRS FR-3.4 / BR-3,5
+autonumber
+actor Admin
+Admin -> UI : Decide disputed claim
+UI -> API : POST /admin/claims/{cid}/verify or reject
+API -> AuthService : require admin role or abort
+group Locked mutation
+API -> FindItService : Check claim pending and item still open
+alt Already decided or item delivered
+FindItService --> API : reject
+API --> UI : JSON error
+else valid
+FindItService -> FindItService : Apply decision, mark item verified on approval and reveal contacts
+FindItService --> API : result
+API -> Storage : save state in transaction
+break write failed
+Storage --> API : rollback
+API --> UI : error and restore prior state
+end
+Storage --> API : committed
+API --> UI : JSON success
+end
+end
+@enduml

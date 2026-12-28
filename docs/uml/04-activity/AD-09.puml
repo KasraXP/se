@@ -1,0 +1,14 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title AD-09  |  Admin statistics
+footer FindIt   /   SRS FR-2.4 / FR-3.7 / BR-6
+start
+:Count active lost reports and found items;
+:Group reports by category and location;
+:Count successful handovers;
+:Recovery rate = handovers over closed lost reports;
+:Count pending and verified claims in flight;
+:Expose public subset to guests without user data;
+stop
+@enduml

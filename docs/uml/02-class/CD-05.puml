@@ -1,0 +1,21 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title CD-05  |  Storage
+footer FindIt   /   SRS 6.4.3 / FR-0.1, NFR-R2
+skinparam classAttributeIconSize 0
+interface Storage {
++load(): SystemState
++save(state: SystemState): void
+}
+Storage <|.. SQLiteStorage
+SQLiteStorage : -path: Path
+SQLiteStorage --> Connection : JDBC transaction
+Storage ..> SystemState
+SystemState "1" o-- "*" Account
+SystemState "1" o-- "*" LostReport
+SystemState "1" o-- "*" FoundItem
+SystemState "1" o-- "*" Claim
+SystemState "1" o-- "*" Category
+SystemState "1" o-- "*" Location
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!theme cerulean
+skinparam shadowing false
+title PK-01  |  Packages
+footer FindIt   /   SRS 6.2 / NFR-M1
+package findit {
+class Boot
+package ui {}
+package rest {}
+package service {}
+package matching {}
+package model {}
+package storage {}
+Boot ..> ui
+Boot ..> rest
+Boot ..> storage
+rest ..> service
+rest ..> matching
+rest ..> storage
+service ..> model
+matching ..> model
+storage ..> model
+}
+@enduml
